@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="author" content="Wanderley Lopes Batista">    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">     
+
+<link rel="stylesheet" href="css/estilo_petshop.css">
+<script src="js/petshop.js"></script>
+
+<title>Lista de Pets</title>
+
+</head>
+
+<body>
+
+<h2>LISTA DE PETS CADASTRADOS</h2>
+
+<ul class="menu">
+<li><a href="conteudo.html" target="principal">Início</a></li>
+<li><a href="cadastro_animais.html" target="principal">Cadastro</a></li>
+<li><a href="lista_pets.html" target="principal">Lista</a></li>
+</ul>
+
+<!-- ============================= -->
+<!-- CAMPO DE BUSCA -->
+<!-- ============================= -->
+<input type="text" id="busca" placeholder="Buscar por nome..." onkeyup="filtrar()">
+
+<!-- ============================= -->
+<!-- FILTRO -->
+<!-- ============================= -->
+<select id="filtro" onchange="filtrar()">
+<option value="">Todas</option>
+<option>Cachorro</option>
+<option>Gato</option>
+<option>Pássaro</option>
+</select>
+
+<br><br>
+
+<div id="dashboard"></div>
+<div id="lista"></div>
+
+<script>
+
+/* Carrega automaticamente ao abrir */
+carregarLista();
+
+</script><br>
+
+<button onclick="irParaMetrica()" style="padding:10px; cursor:pointer;">
+    Gerar Métrica
+</button>
+
+
+</body>
+</html>

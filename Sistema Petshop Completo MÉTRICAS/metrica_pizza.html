@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Métrica dos Pets</title>
+
+<!-- Biblioteca responsável por criar gráficos -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>📊 Métrica dos Pets</h2>
+
+<!-- Aqui mostramos o total de pets -->
+<p id="total"></p>
+
+<!-- Área onde o gráfico será desenhado -->
+<canvas id="grafico"></canvas>
+
+<br>
+
+<!-- Botão para voltar -->
+<button onclick="location.href='lista_pets.html'">Voltar</button>
+
+<script>
+
+// ==============================
+// 1) RECUPERAR DADOS SALVOS
+// ==============================
+const pets = JSON.parse(localStorage.getItem("pets")) || [];
+
+
+// ==============================
+// 2) CONTAR AS ESPÉCIES
+// ==============================
+const contagem = {};
+
+pets.forEach(pet => {
+    contagem[pet.especie] = (contagem[pet.especie] || 0) + 1;
+});
+
+
+// ==============================
+// 3) MOSTRAR TOTAL
+// ==============================
+document.getElementById("total").innerText =
+"Total de Pets: " + pets.length;
+
+
+// ==============================
+// 4) PREPARAR DADOS
+// ==============================
+const nomes = Object.keys(contagem);
+const valores = Object.values(contagem);
+
+
+// ==============================
+// 5) GRÁFICO DE PIZZA 🍕
+// ==============================
+new Chart(document.getElementById("grafico"), {
+
+    // ✅ Tipo correto
+    type: "pie",
+
+    data: {
+        labels: nomes,
+
+        datasets: [{
+            label: "Pets por espécie",
+            data: valores,
+
+            // Cores das fatias da pizza
+            backgroundColor: [
+                "blue","green","orange","purple","pink","gray"
+            ]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>

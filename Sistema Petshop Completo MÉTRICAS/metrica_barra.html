@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Métrica dos Pets</title>
+
+<!-- Biblioteca responsável por criar gráficos -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>📊 Métrica dos Pets</h2>
+
+<!-- Aqui mostramos o total de pets -->
+<p id="total"></p>
+
+<!-- Área onde o gráfico será desenhado -->
+<canvas id="grafico"></canvas>
+
+<br>
+
+<!-- Botão para voltar -->
+<button onclick="location.href='lista_pets.html'">Voltar</button>
+
+<script>
+
+// ==============================
+// 1) RECUPERAR DADOS SALVOS
+// ==============================
+// localStorage = "banco de dados" simples do navegador
+// JSON.parse = transforma texto em objeto JavaScript
+// || [] = se não existir nada, usa lista vazia
+const pets = JSON.parse(localStorage.getItem("pets")) || [];
+
+
+// ==============================
+// 2) CONTAR AS ESPÉCIES
+// ==============================
+// Objeto que guardará a contagem
+// Exemplo final: { Cachorro: 2, Gato: 3 }
+const contagem = {};
+
+// Percorre todos os pets
+pets.forEach(pet => {
+
+    // Se a espécie não existir ainda:
+    // (undefined || 0) → 0
+    // Depois soma +1
+    contagem[pet.especie] = (contagem[pet.especie] || 0) + 1;
+});
+
+
+// ==============================
+// 3) MOSTRAR TOTAL
+// ==============================
+// Exibe quantidade total de pets
+document.getElementById("total").innerText =
+"Total de Pets: " + pets.length;
+
+
+// ==============================
+// 4) PREPARAR DADOS DO GRÁFICO
+// ==============================
+// Object.keys → nomes das espécies (labels)
+// Object.values → quantidades
+const nomes = Object.keys(contagem);
+const valores = Object.values(contagem);
+
+
+// ==============================
+// 5) CRIAR O GRÁFICO
+// ==============================
+// new Chart cria o gráfico na tela
+new Chart(document.getElementById("grafico"), {
+
+    // Tipo: gráfico de barras
+    type: "bar",
+
+    data: {
+        labels: nomes, // nomes embaixo do gráfico
+
+        datasets: [{
+            label: "Pets por espécie",
+
+            // valores numéricos
+            data: valores,
+
+            // cores das barras
+            backgroundColor: [
+                "blue","green","orange","purple","pink","gray"
+            ]
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
